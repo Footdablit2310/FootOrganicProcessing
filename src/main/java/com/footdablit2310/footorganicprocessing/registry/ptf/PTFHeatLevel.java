@@ -4,8 +4,7 @@ public enum PTFHeatLevel {
     NONE(0),
     WARM(1),
     HEATED(2),
-    SUPERHEATED(3),
-    HYPERHEATED(4);
+    SUPERHEATED(3);
 
     public final int tier;
 

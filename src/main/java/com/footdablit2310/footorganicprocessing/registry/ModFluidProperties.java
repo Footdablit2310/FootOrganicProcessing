@@ -47,13 +47,6 @@ public final class ModFluidProperties {
                     ModFluids.CRACKED_GAS_FLOWING
             );
 
-    public static final BaseFlowingFluid.Properties CLEAN_OIL_PROPS =
-            new BaseFlowingFluid.Properties(
-                    ModFluids.CLEAN_OIL_TYPE,
-                    ModFluids.CLEAN_OIL,
-                    ModFluids.CLEAN_OIL_FLOWING
-            );
-
     public static final BaseFlowingFluid.Properties TAR_PROPS =
             new BaseFlowingFluid.Properties(
                     ModFluids.TAR_TYPE,

@@ -122,23 +122,6 @@ public final class ModFluids {
                     () -> new BaseFlowingFluid.Flowing(ModFluidProperties.CRACKED_GAS_PROPS));
 
     // ============================================================
-    // CLEAN OIL
-    // ============================================================
-    public static final DeferredHolder<FluidType, FluidType> CLEAN_OIL_TYPE =
-            FLUID_TYPES.register("clean_oil",
-                    () -> new FluidType(FluidType.Properties.create()
-                            .density(850)
-                            .viscosity(1000)));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> CLEAN_OIL =
-            FLUIDS.register("clean_oil",
-                    () -> new BaseFlowingFluid.Source(ModFluidProperties.CLEAN_OIL_PROPS));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> CLEAN_OIL_FLOWING =
-            FLUIDS.register("clean_oil_flowing",
-                    () -> new BaseFlowingFluid.Flowing(ModFluidProperties.CLEAN_OIL_PROPS));
-
-    // ============================================================
     // TAR
     // ============================================================
     public static final DeferredHolder<FluidType, FluidType> TAR_TYPE =

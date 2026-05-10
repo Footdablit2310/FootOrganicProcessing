@@ -2,15 +2,19 @@ package com.footdablit2310.footorganicprocessing.registry;
 
 import com.footdablit2310.footorganicprocessing.FootOrganicProcessing;
 import com.footdablit2310.footorganicprocessing.content.items.CoilItem;
+import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
-import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 
 public final class ModItems {
 
+    private static Registrate REGISTRATE() {
+        return FootOrganicProcessing.REGISTRATE;
+    };
+
     private static ItemEntry<Item> item(String id) {
-        return FootOrganicProcessing.REGISTRATE.item(id, Item::new)
+        return REGISTRATE().item(id, Item::new)
                 .properties(p -> p.stacksTo(64))
                 .register();
     }
@@ -33,48 +37,39 @@ public final class ModItems {
 
     // Coils
     // Coils
-    public static final ItemEntry<CoilItem> COIL_T1_H =
-        FootOrganicProcessing.REGISTRATE.item("coil_t1_h",
+    public static final ItemEntry<CoilItem> COIL_T1_H = REGISTRATE().item("coil_t1_h",
             p -> new CoilItem(p.stacksTo(64),
-                1,          // tier
-                750,        // heat output
-                1500,       // heat resistance
-                0.0000015   // wear rate
+                    1, // tier
+                    750, // heat output
+                    1500, // heat resistance
+                    0.0000015 // wear rate
             )).register();
 
-    public static final ItemEntry<CoilItem> COIL_T2_SH =
-        FootOrganicProcessing.REGISTRATE.item("coil_t2_sh",
+    public static final ItemEntry<CoilItem> COIL_T2_SH = REGISTRATE().item("coil_t2_sh",
             p -> new CoilItem(p.stacksTo(64),
-                2,
-                1500,
-                2250,
-                0.0000030
-            )).register();
+                    2,
+                    1500,
+                    2250,
+                    0.0000030))
+            .register();
 
-    public static final ItemEntry<CoilItem> COIL_T3_UH =
-        FootOrganicProcessing.REGISTRATE.item("coil_t3_uh",
+    public static final ItemEntry<CoilItem> COIL_T3_UH = REGISTRATE().item("coil_t3_uh",
             p -> new CoilItem(p.stacksTo(64),
-                3,
-                3000,
-                3000,
-                0.0000060
-            )).register();
+                    3,
+                    3000,
+                    3000,
+                    0.0000060))
+            .register();
 
-    public static final ItemEntry<CoilItem> COIL_T3R_UHR =
-        FootOrganicProcessing.REGISTRATE.item("coil_t3r_uhr",
+    public static final ItemEntry<CoilItem> COIL_T3R_UHR = REGISTRATE().item("coil_t3r_uhr",
             p -> new CoilItem(p.stacksTo(64),
-                4,
-                3000,
-                12000,
-                0.0000006
-            )).register();
+                    4,
+                    3000,
+                    12000,
+                    0.0000006))
+            .register();
 
-
-    // Bucket Items
-    public static final ItemEntry<BucketItem> SYNGAS_BUCKET =
-        FootOrganicProcessing.REGISTRATE.item("syngas_bucket",
-                p -> new BucketItem(ModFluids.SYNGAS.get(), p.stacksTo(1)))
-                .register();
-
+    public static void register() {
+    };
 
 }
