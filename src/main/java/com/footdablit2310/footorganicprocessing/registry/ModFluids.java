@@ -173,4 +173,6 @@ public final class ModFluids {
                     () -> new BaseFlowingFluid.Flowing(ModFluidProperties.METHANOL_PROPS));
 
     private ModFluids() {}
+
+    public static void register() {};
 }
