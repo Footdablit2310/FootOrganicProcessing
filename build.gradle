@@ -121,22 +121,9 @@ dependencies {
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
     // USE ONLY THE COMMENTED BELOW OTHERWISE YOU WILL BE BUGGED WITH ISSUES
     // I will use a local project dependency so i can add features to both mods at the same time but DO NOT USE THE LOCAL DEPENDENCY FOR ANYTHING. IT'S ONLY FOR DUAL DEVELOPMENT.
-    // implementation("maven.modrinth:footlib:${footlib_version}")
+    // implementation("maven.modrinth:footlib:${footlib_version}") // REMOVE THE COMMENT HERE
     implementation files("libs/FootLib-${footlib_version}.jar") // Comment (or remove) this line and uncomment the line above to use the supported safe version of FootLib. 
-    // Example mod dependency using a mod jar from ./libs with a flat dir repository
-    // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
-    // The group id is ignored when searching -- in this case, it is "blank"
-    // implementation "blank:coolmod-${mc_version}:${coolmod_version}"
 
-    // Example mod dependency using a file as dependency
-    // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
-
-    // Example project dependency using a sister or child project:
-    // implementation project(":myproject")
-
-    // For more info:
-    // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
-    // http://www.gradle.org/docs/current/userguide/dependency_management.html
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
