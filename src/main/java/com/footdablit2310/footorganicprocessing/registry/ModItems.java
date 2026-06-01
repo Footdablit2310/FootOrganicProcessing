@@ -93,6 +93,8 @@ public final class ModItems {
     private static DeferredHolder<Item, Item> simple(String id) {
         return FootOrganicProcessing.FER
             .item(id, () -> new Item(new Item.Properties().stacksTo(64)))
+            .creativeTab()
+            .datagen()
             .register();
     }
 }

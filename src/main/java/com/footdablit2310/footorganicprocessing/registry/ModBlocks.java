@@ -8,6 +8,7 @@ import com.footdablit2310.footorganicprocessing.content.blocks.ptf.PTFCasingBloc
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.minecraft.tags.BlockTags;
 
 public final class ModBlocks {
 
@@ -23,11 +24,13 @@ public final class ModBlocks {
         ULTRA_STURDY_BLOCK = FootOrganicProcessing.FER
             .block("ultra_sturdy_block", () ->
                 new UltraSturdyBlock(Block.Properties.of()
-                    .destroyTime(50f)
-                    .explosionResistance(1200f)
+                    .destroyTime(28000f)
+                    .explosionResistance(3600000f)
                     .mapColor(MapColor.METAL)
                 )
             )
+            .blockTag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockTag(BlockTags.NEEDS_DIAMOND_TOOL)
             .simpleItem()
             .datagen()
             .register();

@@ -2,7 +2,7 @@ package com.footdablit2310.footorganicprocessing.registry;
 
 import com.footdablit2310.footorganicprocessing.FootOrganicProcessing;
 import com.footdablit2310.footlib.easy_register.FootEasyRegisterSystem;
-import com.footdablit2310.footlib.easy_register.builders.FERFluidBuilder.FluidRegistration;
+import com.footdablit2310.footlib.easy_register.builders.FERFluidBuilder;
 
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;

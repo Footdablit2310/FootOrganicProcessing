@@ -12,7 +12,7 @@ public class ModMenus {
     private static final FootEasyRegisterSystem FER = FootOrganicProcessing.FER;
 
     public static final MenuType<SqueezerMenu> SQUEEZER_MENU =
-    FER.<SqueezerMenu>menu("squeezer")
-        .factory(SqueezerMenu::new)
-        .register();
+        FER.<SqueezerMenu>menu("squeezer")
+            .factory(SqueezerMenu::new)
+            .register();
 }
