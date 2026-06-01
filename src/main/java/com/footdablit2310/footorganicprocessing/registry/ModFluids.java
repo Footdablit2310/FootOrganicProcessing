@@ -1,161 +1,127 @@
 package com.footdablit2310.footorganicprocessing.registry;
 
 import com.footdablit2310.footorganicprocessing.FootOrganicProcessing;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.level.material.Fluid;
+import com.footdablit2310.footlib.easy_register.FootEasyRegisterSystem;
+import com.footdablit2310.footlib.easy_register.builders.FERFluidBuilder.FluidRegistration;
+
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class ModFluids {
 
-    // NeoForge registry for FluidType
-    public static final DeferredRegister<FluidType> FLUID_TYPES =
-            DeferredRegister.create(NeoForgeRegistries.FLUID_TYPES, FootOrganicProcessing.MOD_ID);
-
-    // Vanilla registry for actual fluids
-    public static final DeferredRegister<Fluid> FLUIDS =
-            DeferredRegister.create(Registries.FLUID, FootOrganicProcessing.MOD_ID);
+    private static final FootEasyRegisterSystem FER = FootOrganicProcessing.FER;
 
     // ============================================================
     // SYNGAS
     // ============================================================
-    public static final DeferredHolder<FluidType, FluidType> SYNGAS_TYPE =
-            FLUID_TYPES.register("syngas",
-                    () -> new FluidType(FluidType.Properties.create()
-                            .density(-100)
-                            .viscosity(1)));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> SYNGAS =
-            FLUIDS.register("syngas",
-                    () -> new BaseFlowingFluid.Source(ModFluidProperties.SYNGAS_PROPS));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> SYNGAS_FLOWING =
-            FLUIDS.register("syngas_flowing",
-                    () -> new BaseFlowingFluid.Flowing(ModFluidProperties.SYNGAS_PROPS));
+    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> SYNGAS =
+        FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("syngas")
+            .type(() -> new FluidType(FluidType.Properties.create()
+                    .density(-100)
+                    .viscosity(1)))
+            .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.SYNGAS_PROPS))
+            .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.SYNGAS_PROPS))
+            .bucketItem()
+            .fluidBlock()
+            .register();
 
     // ============================================================
     // BIO OIL
     // ============================================================
-    public static final DeferredHolder<FluidType, FluidType> BIO_OIL_TYPE =
-            FLUID_TYPES.register("bio_oil",
-                    () -> new FluidType(FluidType.Properties.create()
-                            .density(900)
-                            .viscosity(1500)));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> BIO_OIL =
-            FLUIDS.register("bio_oil",
-                    () -> new BaseFlowingFluid.Source(ModFluidProperties.BIO_OIL_PROPS));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> BIO_OIL_FLOWING =
-            FLUIDS.register("bio_oil_flowing",
-                    () -> new BaseFlowingFluid.Flowing(ModFluidProperties.BIO_OIL_PROPS));
+    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> BIO_OIL =
+        FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("bio_oil")
+            .type(() -> new FluidType(FluidType.Properties.create()
+                    .density(900)
+                    .viscosity(1500)))
+            .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.BIO_OIL_PROPS))
+            .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.BIO_OIL_PROPS))
+            .bucketItem()
+            .fluidBlock()
+            .register();
 
     // ============================================================
     // AROMATICS
     // ============================================================
-    public static final DeferredHolder<FluidType, FluidType> AROMATICS_TYPE =
-            FLUID_TYPES.register("aromatics",
-                    () -> new FluidType(FluidType.Properties.create()
-                            .density(800)
-                            .viscosity(900)));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> AROMATICS =
-            FLUIDS.register("aromatics",
-                    () -> new BaseFlowingFluid.Source(ModFluidProperties.AROMATICS_PROPS));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> AROMATICS_FLOWING =
-            FLUIDS.register("aromatics_flowing",
-                    () -> new BaseFlowingFluid.Flowing(ModFluidProperties.AROMATICS_PROPS));
+    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> AROMATICS =
+        FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("aromatics")
+            .type(() -> new FluidType(FluidType.Properties.create()
+                    .density(800)
+                    .viscosity(900)))
+            .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.AROMATICS_PROPS))
+            .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.AROMATICS_PROPS))
+            .bucketItem()
+            .fluidBlock()
+            .register();
 
     // ============================================================
     // LIGHT HYDROCARBONS
     // ============================================================
-    public static final DeferredHolder<FluidType, FluidType> LIGHT_HC_TYPE =
-            FLUID_TYPES.register("light_hydrocarbons",
-                    () -> new FluidType(FluidType.Properties.create()
-                            .density(-50)
-                            .viscosity(5)));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> LIGHT_HC =
-            FLUIDS.register("light_hydrocarbons",
-                    () -> new BaseFlowingFluid.Source(ModFluidProperties.LIGHT_HC_PROPS));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> LIGHT_HC_FLOWING =
-            FLUIDS.register("light_hydrocarbons_flowing",
-                    () -> new BaseFlowingFluid.Flowing(ModFluidProperties.LIGHT_HC_PROPS));
+    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> LIGHT_HC =
+        FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("light_hydrocarbons")
+            .type(() -> new FluidType(FluidType.Properties.create()
+                    .density(-50)
+                    .viscosity(5)))
+            .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.LIGHT_HC_PROPS))
+            .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.LIGHT_HC_PROPS))
+            .bucketItem()
+            .fluidBlock()
+            .register();
 
     // ============================================================
     // HYDROCARBONS
     // ============================================================
-    public static final DeferredHolder<FluidType, FluidType> HYDROCARBONS_TYPE =
-            FLUID_TYPES.register("hydrocarbons",
-                    () -> new FluidType(FluidType.Properties.create()
-                            .density(700)
-                            .viscosity(600)));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> HYDROCARBONS =
-            FLUIDS.register("hydrocarbons",
-                    () -> new BaseFlowingFluid.Source(ModFluidProperties.HYDROCARBONS_PROPS));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> HYDROCARBONS_FLOWING =
-            FLUIDS.register("hydrocarbons_flowing",
-                    () -> new BaseFlowingFluid.Flowing(ModFluidProperties.HYDROCARBONS_PROPS));
+    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> HYDROCARBONS =
+        FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("hydrocarbons")
+            .type(() -> new FluidType(FluidType.Properties.create()
+                    .density(700)
+                    .viscosity(600)))
+            .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.HYDROCARBONS_PROPS))
+            .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.HYDROCARBONS_PROPS))
+            .bucketItem()
+            .fluidBlock()
+            .register();
 
     // ============================================================
     // CRACKED GAS
     // ============================================================
-    public static final DeferredHolder<FluidType, FluidType> CRACKED_GAS_TYPE =
-            FLUID_TYPES.register("cracked_gas",
-                    () -> new FluidType(FluidType.Properties.create()
-                            .density(-80)
-                            .viscosity(3)));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> CRACKED_GAS =
-            FLUIDS.register("cracked_gas",
-                    () -> new BaseFlowingFluid.Source(ModFluidProperties.CRACKED_GAS_PROPS));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> CRACKED_GAS_FLOWING =
-            FLUIDS.register("cracked_gas_flowing",
-                    () -> new BaseFlowingFluid.Flowing(ModFluidProperties.CRACKED_GAS_PROPS));
+    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> CRACKED_GAS =
+        FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("cracked_gas")
+            .type(() -> new FluidType(FluidType.Properties.create()
+                    .density(-80)
+                    .viscosity(3)))
+            .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.CRACKED_GAS_PROPS))
+            .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.CRACKED_GAS_PROPS))
+            .bucketItem()
+            .fluidBlock()
+            .register();
 
     // ============================================================
     // TAR
     // ============================================================
-    public static final DeferredHolder<FluidType, FluidType> TAR_TYPE =
-            FLUID_TYPES.register("tar",
-                    () -> new FluidType(FluidType.Properties.create()
-                            .density(1200)
-                            .viscosity(4000)));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> TAR =
-            FLUIDS.register("tar",
-                    () -> new BaseFlowingFluid.Source(ModFluidProperties.TAR_PROPS));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> TAR_FLOWING =
-            FLUIDS.register("tar_flowing",
-                    () -> new BaseFlowingFluid.Flowing(ModFluidProperties.TAR_PROPS));
+    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> TAR =
+        FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("tar")
+            .type(() -> new FluidType(FluidType.Properties.create()
+                    .density(1200)
+                    .viscosity(4000)))
+            .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.TAR_PROPS))
+            .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.TAR_PROPS))
+            .bucketItem()
+            .fluidBlock()
+            .register();
 
     // ============================================================
     // METHANOL
     // ============================================================
-    public static final DeferredHolder<FluidType, FluidType> METHANOL_TYPE =
-            FLUID_TYPES.register("methanol",
-                    () -> new FluidType(FluidType.Properties.create()
-                            .density(790)
-                            .viscosity(400)));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> METHANOL =
-            FLUIDS.register("methanol",
-                    () -> new BaseFlowingFluid.Source(ModFluidProperties.METHANOL_PROPS));
-
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> METHANOL_FLOWING =
-            FLUIDS.register("methanol_flowing",
-                    () -> new BaseFlowingFluid.Flowing(ModFluidProperties.METHANOL_PROPS));
+    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> METHANOL =
+        FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("methanol")
+            .type(() -> new FluidType(FluidType.Properties.create()
+                    .density(790)
+                    .viscosity(400)))
+            .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.METHANOL_PROPS))
+            .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.METHANOL_PROPS))
+            .bucketItem()
+            .fluidBlock()
+            .register();
 
     private ModFluids() {}
-
-    public static void register() {};
 }

@@ -1,9 +1,7 @@
 package com.footdablit2310.footorganicprocessing;
 
-import com.footdablit2310.footorganicprocessing.datagen.FootOPDataGen;
-import com.footdablit2310.footorganicprocessing.registry.ModBlockEntities;
-import com.footdablit2310.footorganicprocessing.registry.ModCapabilities;
-import com.tterrag.registrate.Registrate;
+import com.footdablit2310.footorganicprocessing.registry.*;
+import com.footdablit2310.footlib.easy_register.FootEasyRegisterSystem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
@@ -12,20 +10,19 @@ public class FootOrganicProcessing {
 
     public static final String MOD_ID = "footorganicprocessing";
 
-    // The ONE TRUE Registrate instance
-    public static final Registrate REGISTRATE = Registrate.create(MOD_ID);
-    
+    public static FootEasyRegisterSystem FER;
 
     public FootOrganicProcessing(IEventBus modEventBus) {
-
-        // Hook Registrate into the mod event bus
-        REGISTRATE.registerEventListeners(modEventBus);
-        // Register your content
+        // 1. Create new instance
+        FER = new FootEasyRegisterSystem(MOD_ID, modEventBus, "Foot: Organic Processing");
+        FER.creativeTab("Foot: Organic Processing");
+        // 2. Register DeferredRegisters
+        // 3. Force-load Registrate registries AFTER intrusive holders exist
+        ModBlocks.register();
         ModBlockEntities.register();
-        modEventBus.addListener(FootOPDataGen::gatherData);
-        //TODO: Register other content (e.g. containers, recipes, etc.) as needed
-        modEventBus.register(ModCapabilities.class);
-        
-
+        ModItems.register();
+        ModRecipeTypes.register();
+        // 4. Capabilities AFTER registry is complete
+        modEventBus.addListener(ModCapabilities::registerCapabilities);
     }
 }

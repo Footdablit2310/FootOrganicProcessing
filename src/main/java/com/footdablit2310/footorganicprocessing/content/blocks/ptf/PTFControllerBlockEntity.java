@@ -2,11 +2,11 @@ package com.footdablit2310.footorganicprocessing.content.blocks.ptf;
 
 import com.footdablit2310.footorganicprocessing.content.items.CoilItem;
 import com.footdablit2310.footorganicprocessing.registry.ModBlockEntities;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
@@ -19,12 +19,8 @@ public class PTFControllerBlockEntity extends BlockEntity {
     private boolean validStructure = false;
     private int currentTier = 0;
 
-    public PTFControllerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
-    }
-
     public PTFControllerBlockEntity(BlockPos pos, BlockState state) {
-        this(ModBlockEntities.PTF_CONTROLLER.get(), pos, state);
+        super(ModBlockEntities.PTF_CONTROLLER.get(), pos, state);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, PTFControllerBlockEntity be) {

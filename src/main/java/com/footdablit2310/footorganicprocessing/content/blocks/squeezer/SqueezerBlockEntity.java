@@ -1,12 +1,12 @@
 package com.footdablit2310.footorganicprocessing.content.blocks.squeezer;
 
+import com.footdablit2310.footorganicprocessing.registry.ModBlockEntities;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
@@ -24,8 +24,8 @@ public class SqueezerBlockEntity extends KineticBlockEntity {
     private int progress = 0;
     private final Random random = new Random();
 
-    public SqueezerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public SqueezerBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.SQUEEZER.get(), pos, state);
     }
 
     // ------------------------------------------------------------

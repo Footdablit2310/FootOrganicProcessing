@@ -18,7 +18,7 @@ public class PTFControllerBlock extends Block implements EntityBlock {
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return ModBlockEntities.PTF_CONTROLLER.get().create(pos, state);
+        return new PTFControllerBlockEntity(pos, state);
     }
 
     @Override

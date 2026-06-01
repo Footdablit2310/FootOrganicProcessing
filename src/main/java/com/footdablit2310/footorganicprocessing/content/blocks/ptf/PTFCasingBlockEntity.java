@@ -2,11 +2,11 @@ package com.footdablit2310.footorganicprocessing.content.blocks.ptf;
 
 import com.footdablit2310.footorganicprocessing.content.items.CoilItem;
 import com.footdablit2310.footorganicprocessing.registry.ModBlockEntities;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
@@ -24,18 +24,14 @@ public class PTFCasingBlockEntity extends BlockEntity {
     private boolean failed = false;
     private boolean active = false;
 
-    public PTFCasingBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public PTFCasingBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.PTF_CASING.get(), pos, state);
 
         if (state.getBlock() instanceof PTFCasingBlock block) {
             this.casingTier = block.getCasingTier();
         } else {
             this.casingTier = 1;
         }
-    }
-
-    public PTFCasingBlockEntity(BlockPos pos, BlockState state) {
-        this(ModBlockEntities.PTF_CASING.get(), pos, state);
     }
 
     // Capability provider uses this

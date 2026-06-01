@@ -15,7 +15,7 @@ description = "A NeoForge mod."
 modId = "neoforge"
 type = "required"
 versionRange = "[21.1.219, 21.1.299)"
-ordering = "NONE"
+ordering = "BEFORE"
 side = "BOTH"
 
 # Minecraft
@@ -23,7 +23,7 @@ side = "BOTH"
 modId = "minecraft"
 type = "required"
 versionRange = "${minecraft_version_range}"
-ordering = "NONE"
+ordering = "BEFORE"
 side = "BOTH"
 
 # --- Mod Dependencies from build.gradle ---
@@ -41,7 +41,7 @@ side = "BOTH"
 modId = "footlib"
 type = "required"
 versionRange = "[0.0.1.1, 1.0.0.0)"
-ordering = "NONE"
+ordering = "AFTER"
 side = "BOTH"
 reason="This allows for every Util to work and the entire API."
 

@@ -2,34 +2,34 @@ package com.footdablit2310.footorganicprocessing.registry;
 
 import com.footdablit2310.footorganicprocessing.FootOrganicProcessing;
 import com.footdablit2310.footorganicprocessing.content.blocks.ptf.PTFControllerBlockEntity;
-import com.footdablit2310.footorganicprocessing.content.blocks.squeezer.SqueezerBlockEntity;
 import com.footdablit2310.footorganicprocessing.content.blocks.ptf.PTFCasingBlockEntity;
-import com.tterrag.registrate.Registrate;
-import com.tterrag.registrate.util.entry.BlockEntityEntry;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import com.footdablit2310.footorganicprocessing.content.blocks.squeezer.SqueezerBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class ModBlockEntities {
 
-    public static final Registrate REGISTRATE = FootOrganicProcessing.REGISTRATE;
+    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<PTFControllerBlockEntity>> PTF_CONTROLLER;
+    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<SqueezerBlockEntity>> SQUEEZER;
+    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<PTFCasingBlockEntity>> PTF_CASING;
 
-    public static final BlockEntityEntry<BlockEntity> PTF_CONTROLLER =
-            REGISTRATE.blockEntity("ptf_controller", PTFControllerBlockEntity::new)
-                    .validBlocks(ModBlocks.PTF_CONTROLLER)
-                    .register();
+    public static void register() {
 
-    public static final BlockEntityEntry<SqueezerBlockEntity> SQUEEZER =
-            REGISTRATE.blockEntity("squeezer", SqueezerBlockEntity::new)
-                    .validBlocks(ModBlocks.SQUEEZER)
-                    .register();
+        PTF_CONTROLLER = FootOrganicProcessing.FER
+            .blockEntity("ptf_controller", PTFControllerBlockEntity::new)
+            .validBlock(ModBlocks.PTF_CONTROLLER::get)
+            .register();
 
-    public static final BlockEntityEntry<BlockEntity> PTF_CASING =
-        REGISTRATE.blockEntity("ptf_casing", PTFCasingBlockEntity::new)
-                .validBlocks(
-                        ModBlocks.CASING_T1,
-                        ModBlocks.CASING_T2,
-                        ModBlocks.CASING_T3
-                )
-                .register();
+        SQUEEZER = FootOrganicProcessing.FER
+            .blockEntity("squeezer", SqueezerBlockEntity::new)
+            .validBlock(ModBlocks.SQUEEZER::get)
+            .register();
 
-    public static void register() {}
+        PTF_CASING = FootOrganicProcessing.FER
+            .blockEntity("ptf_casing", PTFCasingBlockEntity::new)
+            .validBlock(ModBlocks.CASING_T1::get)
+            .validBlock(ModBlocks.CASING_T2::get)
+            .validBlock(ModBlocks.CASING_T3::get)
+            .register();
+    }
 }
