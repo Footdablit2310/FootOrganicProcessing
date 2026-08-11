@@ -41,7 +41,7 @@ side = "BOTH"
 modId = "footlib"
 type = "required"
 versionRange = "[0.0.1.1, 1.0.0.0)"
-ordering = "AFTER"
+ordering = "NONE"
 side = "BOTH"
 reason="This allows for every Util to work and the entire API."
 

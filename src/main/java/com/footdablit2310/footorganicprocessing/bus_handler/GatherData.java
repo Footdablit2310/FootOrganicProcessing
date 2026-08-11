@@ -7,6 +7,7 @@ import com.footdablit2310.footlib.easy_register.datagen.tags.FERBlockTagsProvide
 import com.footdablit2310.footlib.easy_register.datagen.tags.FERItemTagsProvider;
 import com.footdablit2310.footorganicprocessing.FootOrganicProcessing;
 
+import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.world.level.block.Block;
@@ -30,7 +31,7 @@ public class GatherData {
         // -----------------------------------------
         // BLOCK TAGS
         // -----------------------------------------
-        gen.addProvider(event.includeServer(), (PackOutput out) ->
+        gen.addProvider(event.includeServer(), (DataProvider.Factory<FERBlockTagsProvider>) (PackOutput out) ->
             new FERBlockTagsProvider(out, lookup, modid, helper, reg)
         );
 
@@ -40,7 +41,7 @@ public class GatherData {
         CompletableFuture<TagsProvider.TagLookup<Block>> blockTagsFuture =
             CompletableFuture.supplyAsync(() -> null);
 
-        gen.addProvider(event.includeServer(), (PackOutput out) ->
+        gen.addProvider(event.includeServer(), (DataProvider.Factory<FERItemTagsProvider>) (PackOutput out) ->
             new FERItemTagsProvider(out, lookup, blockTagsFuture, modid, helper, reg)
         );
     }

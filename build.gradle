@@ -119,10 +119,10 @@ dependencies {
     compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
     runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
-    // USE ONLY THE COMMENTED BELOW OTHERWISE YOU WILL BE BUGGED WITH ISSUES
+    // USE ONLY THE COMMENTED LINE BELOW OTHERWISE YOU WILL BE BUGGED WITH ISSUES
     // I will use a local project dependency so i can add features to both mods at the same time but DO NOT USE THE LOCAL DEPENDENCY FOR ANYTHING. IT'S ONLY FOR DUAL DEVELOPMENT.
     // implementation("maven.modrinth:footlib:${footlib_version}") // REMOVE THE COMMENT HERE
-    implementation files("libs/FootLib-${footlib_version}.jar") // Comment (or remove) this line and uncomment the line above to use the supported safe version of FootLib. 
+    implementation files("libs/footlib-${footlib_version}.jar") // Comment (or remove) this line and uncomment the line above to use the supported safe version of FootLib.
 
 }
 

@@ -14,7 +14,7 @@ public final class ModFluids {
     // ============================================================
     // SYNGAS
     // ============================================================
-    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> SYNGAS =
+    public static final FERFluidBuilder.FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> SYNGAS =
         FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("syngas")
             .type(() -> new FluidType(FluidType.Properties.create()
                     .density(-100)
@@ -22,13 +22,13 @@ public final class ModFluids {
             .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.SYNGAS_PROPS))
             .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.SYNGAS_PROPS))
             .bucketItem()
-            .fluidBlock()
+            .setFluidBlock()
             .register();
 
     // ============================================================
     // BIO OIL
     // ============================================================
-    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> BIO_OIL =
+    public static final FERFluidBuilder.FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> BIO_OIL =
         FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("bio_oil")
             .type(() -> new FluidType(FluidType.Properties.create()
                     .density(900)
@@ -36,13 +36,13 @@ public final class ModFluids {
             .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.BIO_OIL_PROPS))
             .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.BIO_OIL_PROPS))
             .bucketItem()
-            .fluidBlock()
+            .setFluidBlock()
             .register();
 
     // ============================================================
     // AROMATICS
     // ============================================================
-    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> AROMATICS =
+    public static final FERFluidBuilder.FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> AROMATICS =
         FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("aromatics")
             .type(() -> new FluidType(FluidType.Properties.create()
                     .density(800)
@@ -50,13 +50,13 @@ public final class ModFluids {
             .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.AROMATICS_PROPS))
             .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.AROMATICS_PROPS))
             .bucketItem()
-            .fluidBlock()
+            .setFluidBlock()
             .register();
 
     // ============================================================
     // LIGHT HYDROCARBONS
     // ============================================================
-    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> LIGHT_HC =
+    public static final FERFluidBuilder.FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> LIGHT_HC =
         FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("light_hydrocarbons")
             .type(() -> new FluidType(FluidType.Properties.create()
                     .density(-50)
@@ -64,13 +64,13 @@ public final class ModFluids {
             .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.LIGHT_HC_PROPS))
             .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.LIGHT_HC_PROPS))
             .bucketItem()
-            .fluidBlock()
+            .setFluidBlock()
             .register();
 
     // ============================================================
     // HYDROCARBONS
     // ============================================================
-    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> HYDROCARBONS =
+    public static final FERFluidBuilder.FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> HYDROCARBONS =
         FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("hydrocarbons")
             .type(() -> new FluidType(FluidType.Properties.create()
                     .density(700)
@@ -78,13 +78,13 @@ public final class ModFluids {
             .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.HYDROCARBONS_PROPS))
             .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.HYDROCARBONS_PROPS))
             .bucketItem()
-            .fluidBlock()
+            .setFluidBlock()
             .register();
 
     // ============================================================
     // CRACKED GAS
     // ============================================================
-    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> CRACKED_GAS =
+    public static final FERFluidBuilder.FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> CRACKED_GAS =
         FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("cracked_gas")
             .type(() -> new FluidType(FluidType.Properties.create()
                     .density(-80)
@@ -92,13 +92,13 @@ public final class ModFluids {
             .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.CRACKED_GAS_PROPS))
             .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.CRACKED_GAS_PROPS))
             .bucketItem()
-            .fluidBlock()
+            .setFluidBlock()
             .register();
 
     // ============================================================
     // TAR
     // ============================================================
-    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> TAR =
+    public static final FERFluidBuilder.FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> TAR =
         FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("tar")
             .type(() -> new FluidType(FluidType.Properties.create()
                     .density(1200)
@@ -106,13 +106,13 @@ public final class ModFluids {
             .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.TAR_PROPS))
             .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.TAR_PROPS))
             .bucketItem()
-            .fluidBlock()
+            .setFluidBlock()
             .register();
 
     // ============================================================
     // METHANOL
     // ============================================================
-    public static final FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> METHANOL =
+    public static final FERFluidBuilder.FluidRegistration<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> METHANOL =
         FER.<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing>fluid("methanol")
             .type(() -> new FluidType(FluidType.Properties.create()
                     .density(790)
@@ -120,7 +120,7 @@ public final class ModFluids {
             .source(() -> new BaseFlowingFluid.Source(ModFluidProperties.METHANOL_PROPS))
             .flowing(() -> new BaseFlowingFluid.Flowing(ModFluidProperties.METHANOL_PROPS))
             .bucketItem()
-            .fluidBlock()
+            .setFluidBlock()
             .register();
 
     private ModFluids() {}
