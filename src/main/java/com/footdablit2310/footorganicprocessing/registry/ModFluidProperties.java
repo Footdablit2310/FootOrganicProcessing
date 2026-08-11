@@ -1,63 +1,57 @@
 package com.footdablit2310.footorganicprocessing.registry;
 
+import com.footdablit2310.footlib.easy_register.builders.FERFluidBuilder;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.neoforged.neoforge.fluids.FluidType;
 
 public final class ModFluidProperties {
 
-    public static final BaseFlowingFluid.Properties SYNGAS_PROPS =
-            new BaseFlowingFluid.Properties(
-                    ModFluids.SYNGAS.type(),
-                    ModFluids.SYNGAS.source(),
-                    ModFluids.SYNGAS.flowing()
+    public static final FERFluidBuilder.FluidProperties SYNGAS_PROPS =
+            FERFluidBuilder.FluidProperties.createPropertySimple(
+                    FluidType.Properties.create().density(-100).viscosity(1),
+                    ModFluids.SYNGAS.createDefaultBaseFlowingFluidProperty()
             );
 
-    public static final BaseFlowingFluid.Properties BIO_OIL_PROPS =
-            new BaseFlowingFluid.Properties(
-                    ModFluids.BIO_OIL.type(),
-                    ModFluids.BIO_OIL.source(),
-                    ModFluids.BIO_OIL.flowing()
+    public static final FERFluidBuilder.FluidProperties BIO_OIL_PROPS =
+            FERFluidBuilder.FluidProperties.createPropertySimple(
+                    FluidType.Properties.create().density(900).viscosity(1500),
+                    ModFluids.BIO_OIL.createDefaultBaseFlowingFluidProperty()
             );
 
-    public static final BaseFlowingFluid.Properties AROMATICS_PROPS =
-            new BaseFlowingFluid.Properties(
-                    ModFluids.AROMATICS.type(),
-                    ModFluids.AROMATICS.source(),
-                    ModFluids.AROMATICS.flowing()
+    public static final FERFluidBuilder.FluidProperties AROMATICS_PROPS =
+            FERFluidBuilder.FluidProperties.createPropertySimple(
+                    FluidType.Properties.create().density(800).viscosity(900),
+                    ModFluids.AROMATICS.createDefaultBaseFlowingFluidProperty()
             );
 
-    public static final BaseFlowingFluid.Properties LIGHT_HC_PROPS =
-            new BaseFlowingFluid.Properties(
-                    ModFluids.LIGHT_HC.type(),
-                    ModFluids.LIGHT_HC.source(),
-                    ModFluids.LIGHT_HC.flowing()
+    public static final FERFluidBuilder.FluidProperties LIGHT_HC_PROPS =
+            FERFluidBuilder.FluidProperties.createPropertySimple(
+                    FluidType.Properties.create().density(-50).viscosity(5),
+                    ModFluids.LIGHT_HC.createDefaultBaseFlowingFluidProperty()
             );
 
-    public static final BaseFlowingFluid.Properties HYDROCARBONS_PROPS =
-            new BaseFlowingFluid.Properties(
-                    ModFluids.HYDROCARBONS.type(),
-                    ModFluids.HYDROCARBONS.source(),
-                    ModFluids.HYDROCARBONS.flowing()
+    public static final FERFluidBuilder.FluidProperties HYDROCARBONS_PROPS =
+            FERFluidBuilder.FluidProperties.createPropertySimple(
+                    FluidType.Properties.create().density(700).viscosity(600),
+                    ModFluids.HYDROCARBONS.createDefaultBaseFlowingFluidProperty()
             );
 
-    public static final BaseFlowingFluid.Properties CRACKED_GAS_PROPS =
-            new BaseFlowingFluid.Properties(
-                    ModFluids.CRACKED_GAS.type(),
-                    ModFluids.CRACKED_GAS.source(),
-                    ModFluids.CRACKED_GAS.flowing()
+    public static final FERFluidBuilder.FluidProperties CRACKED_GAS_PROPS =
+            FERFluidBuilder.FluidProperties.createPropertySimple(
+                    FluidType.Properties.create().density(-80).viscosity(3),
+                    ModFluids.CRACKED_GAS.createDefaultBaseFlowingFluidProperty()
             );
 
-    public static final BaseFlowingFluid.Properties TAR_PROPS =
-            new BaseFlowingFluid.Properties(
-                    ModFluids.TAR.type(),
-                    ModFluids.TAR.source(),
-                    ModFluids.TAR.flowing()
+    public static final FERFluidBuilder.FluidProperties TAR_PROPS =
+            FERFluidBuilder.FluidProperties.createPropertySimple(
+                    FluidType.Properties.create().density(1200).viscosity(4000),
+                    ModFluids.TAR.createDefaultBaseFlowingFluidProperty()
             );
 
-    public static final BaseFlowingFluid.Properties METHANOL_PROPS =
-            new BaseFlowingFluid.Properties(
-                    ModFluids.METHANOL.type(),
-                    ModFluids.METHANOL.source(),
-                    ModFluids.METHANOL.flowing()
+    public static final FERFluidBuilder.FluidProperties METHANOL_PROPS =
+            FERFluidBuilder.FluidProperties.createPropertySimple(
+                    FluidType.Properties.create().density(790).viscosity(400),
+                    ModFluids.METHANOL.createDefaultBaseFlowingFluidProperty()
             );
 
     private ModFluidProperties() {}
