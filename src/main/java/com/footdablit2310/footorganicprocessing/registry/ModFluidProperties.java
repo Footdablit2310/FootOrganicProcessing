@@ -1,7 +1,6 @@
 package com.footdablit2310.footorganicprocessing.registry;
 
 import com.footdablit2310.footlib.easy_register.builders.FERFluidBuilder;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
 
 public final class ModFluidProperties {
