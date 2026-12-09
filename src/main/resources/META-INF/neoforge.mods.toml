@@ -14,7 +14,7 @@ description = "A NeoForge mod."
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.1.219, 21.1.299)"
+versionRange = "[${neo_version}, 21.2.0)"
 ordering = "BEFORE"
 side = "BOTH"
 
@@ -40,15 +40,14 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "footlib"
 type = "required"
-versionRange = "[0.0.1.1, 1.0.0.0)"
+versionRange = "[${footlib_version}, 2.0.0.0)"
 ordering = "NONE"
 side = "BOTH"
-reason="This allows for every Util to work and the entire API."
 
 # JEI(Just Enough Items)
 [[dependencies.${mod_id}]]
 modId="jei"
-type="optional"
-versionRange="[19.27.0,)"
+type="required"
+versionRange="[jei_version,)"
 ordering="NONE"
 side="BOTH"
