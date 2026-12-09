@@ -14,6 +14,8 @@ out/
 
 .run/
 
+dev/
+
 ### Eclipse ###
 .apt_generated
 .classpath
@@ -33,15 +35,13 @@ bin/
 .DS_Store
 
 ### Minecraft Modding ###
-# removed: run/
-!**/src/**/run/
+# removed: 
+runs/
+!**/src/**/runs/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
-runs/
-!**/src/**/runs/
-buildSrc/
-!**/src/**/buildSrc/
+lib/
 
 # Compiled class file
 *.class
@@ -68,10 +68,11 @@ buildSrc/
 hs_err_pid*
 replay_pid*
 
-# this is a neoforge modding environment, so we ignore the generated sources and resources
-# Workspace specific files
+# Files and folders for my development
+*.bat
 *.py
-*.pyc
 *.pyi
-*.ps1
-footpipeline.toml
+*.pyc
+*.pyo
+*.pyd
+/runs/junit/
