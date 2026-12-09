@@ -1,53 +1,33 @@
-modLoader = "javafml"
-loaderVersion = "${loader_version_range}"
-license = "${mod_license}"
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
 
 [[mods]]
-modId = "${mod_id}"
-version = "${mod_version}"
-displayName = "${mod_name}"
-description = "A NeoForge mod."
-
-# --- Required Dependencies ---
-
-# NeoForge
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="Footdablit2310"
+description='''
+This mod adds an insane processing chain for plastic. Have fun.
+'''
 [[dependencies.${mod_id}]]
-modId = "neoforge"
-type = "required"
-versionRange = "[${neo_version}, 21.2.0)"
-ordering = "BEFORE"
-side = "BOTH"
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},21.2.0)"
+    ordering="NONE"
+    side="BOTH"
 
-# Minecraft
 [[dependencies.${mod_id}]]
-modId = "minecraft"
-type = "required"
-versionRange = "${minecraft_version_range}"
-ordering = "BEFORE"
-side = "BOTH"
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
 
-# --- Mod Dependencies from build.gradle ---
-
-# Create
 [[dependencies.${mod_id}]]
-modId = "create"
-type = "required"
-versionRange = "[6.0.10, 6.1.0)"
-ordering = "NONE"
-side = "BOTH"
+    modId="footlib"
+    type="required"
+    versionRange="[${footlib_version},2.0.0.0)"
+    ordering="NONE"
+    side="BOTH"
 
-# FootLib (My API)
-[[dependencies.${mod_id}]]
-modId = "footlib"
-type = "required"
-versionRange = "[${footlib_version}, 2.0.0.0)"
-ordering = "NONE"
-side = "BOTH"
-
-# JEI(Just Enough Items)
-[[dependencies.${mod_id}]]
-modId="jei"
-type="required"
-versionRange="[jei_version,)"
-ordering="NONE"
-side="BOTH"
